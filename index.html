@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fynex Investment</title>
+<meta name="claude:search" content="Sitio web de Fynex Investment, empresa multiservicios en Santo Domingo: compra y venta de vehículos, financiamiento, asesoría contable y cámaras de seguridad. Página oscura con acentos cobre y naranja, fotos de vehículos, calculadora de cuota y contacto directo por WhatsApp.">
+<meta name="description" content="Fynex Investment, soluciones a tus necesidades: vehículos, financiamiento, contabilidad y seguridad en Santo Domingo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: seguro, cercano y de alta gama; una empresa dominicana que resuelve.
+   IDEA: el hexágono de cobre del logo como marco de todo (fotos, iconos, cifras).
+   PICTURE: la CR-V con luces naranjas a pantalla completa, enmarcada por hexágonos.
+   COLOUR and TYPE: carbón #0e0f11, naranja marca #f26b1d, cobre #b8733f, plata; Barlow Condensed + Barlow.
+   LAYOUT: portada a sangre, bandas completas, tarjetas en rejilla, calculadora viva, contacto con WhatsApp. */
+:root{color-scheme:dark;--bg:#0e0f11;--bg2:#16181b;--card:#1b1d21;--line:#2a2d33;--ink:#f3f1ee;--mut:#a9a6a1;--or:#f26b1d;--cu:#b8733f;--cu2:#e0a272;--ok:#25d366}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(32px,4.4vw,50px)}h3{font-size:24px;font-weight:600}
+p{margin:0}a{color:inherit}
+.band{padding:clamp(56px,7vw,104px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);font-size:17px;max-width:62ch;margin-top:14px}
+.kick{color:var(--cu2);font-weight:600;font-size:15px;margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.kick::before{content:"";width:14px;height:16px;background:var(--or);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;font:600 16px Barlow,sans-serif;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.or{background:linear-gradient(135deg,var(--or),#d4520c);color:#fff;box-shadow:0 10px 30px -10px #f26b1d99}
+.btn.gh{border-color:#ffffff40;color:var(--ink);background:#ffffff0d}
+.btn.wa{background:var(--ok);color:#06210f}
+.btn svg{width:20px;height:20px;flex:none}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+nav.s{background:#0e0f11e6;backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.nv{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{width:44px;height:44px;object-fit:contain;filter:drop-shadow(0 2px 6px #0008)}
+.brand b{font:700 21px/1 "Barlow Condensed";letter-spacing:.06em}.brand small{display:block;font-size:11px;color:var(--cu2);letter-spacing:.08em;margin-top:3px}
+.links{display:flex;gap:22px}.links a{text-decoration:none;color:#ddd;font-weight:500;font-size:15px}.links a:hover{color:var(--or)}
+.mb{display:none;background:none;border:0;color:var(--ink);width:44px;height:44px;cursor:pointer}
+@media(max-width:960px){.links{position:fixed;inset:68px 0 auto;flex-direction:column;background:#0e0f11f7;padding:18px max(5vw,16px) 26px;gap:6px;transform:translateY(-140%);transition:transform .35s}.links.o{transform:none}.links a{padding:10px 0;font-size:18px}.mb{display:block}.nv .btn{display:none}}
+/* hero */
+.hero{position:relative;min-height:min(100vh,860px);display:flex;align-items:flex-end;padding:120px max(5vw,16px) 64px;overflow:hidden}
+.hero .ph{position:absolute;inset:0;background:url(img/crv-2023.jpg) center 62%/cover;transform:scale(1.08);animation:kb 18s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0e0f11 8%,#0e0f11d9 38%,#0e0f1133 75%),linear-gradient(0deg,#0e0f11 2%,transparent 40%)}
+.hex{position:absolute;z-index:1;opacity:.55;pointer-events:none}
+.hex polygon{fill:none;stroke:var(--cu);stroke-width:1.5}
+.h1{right:6%;top:16%;width:240px;animation:fl 9s ease-in-out infinite}.h2{right:22%;top:52%;width:120px;animation:fl 7s ease-in-out infinite reverse}.h3{right:2%;bottom:6%;width:90px;animation:fl 11s ease-in-out infinite}
+@media(max-width:700px){.h1,.h2{display:none}}
+@keyframes fl{50%{transform:translateY(-18px) rotate(8deg)}}
+.hc{position:relative;z-index:2;max-width:1240px;margin:0 auto;width:100%}
+.hc h1{font-size:clamp(44px,7vw,92px);max-width:13ch}
+.rot{color:var(--or);display:inline-block;min-width:4ch}
+.rot.out{animation:ro .35s forwards}.rot.in{animation:ri .45s}
+@keyframes ro{to{opacity:0;transform:translateY(-14px)}}@keyframes ri{from{opacity:0;transform:translateY(14px)}}
+.hc .lead{color:#d8d4ce;font-size:19px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chips span{padding:8px 14px;border:1px solid #ffffff26;border-radius:99px;background:#0e0f1199;font-size:14px;color:#ddd;backdrop-filter:blur(6px)}
+/* pillars */
+.pil{background:var(--bg2);border-block:1px solid var(--line);padding:30px max(5vw,16px)}
+.pil .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pil div div{display:flex;gap:14px;align-items:center}
+.pil i{flex:none;width:52px;height:58px;display:grid;place-items:center;background:linear-gradient(160deg,var(--cu2),var(--cu));clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);font-style:normal}
+.pil i svg{width:24px;height:24px;stroke:#1a0d05}
+.pil b{font:700 22px "Barlow Condensed";display:block}.pil small{color:var(--mut);font-size:15px}
+@media(max-width:760px){.pil .wrap{grid-template-columns:1fr}}
+/* services */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-top:40px}
+.sv{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 24px 24px;overflow:hidden;transition:transform .3s,border-color .3s;display:flex;flex-direction:column;gap:10px}
+.sv::before{content:"";position:absolute;inset:auto -40px -60px auto;width:160px;height:180px;background:radial-gradient(circle,#f26b1d33,transparent 70%);opacity:0;transition:opacity .3s}
+.sv:hover{transform:translateY(-6px);border-color:#b8733f88}.sv:hover::before{opacity:1}
+.sv .ic{width:50px;height:56px;display:grid;place-items:center;background:#f26b1d1f;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);margin-bottom:6px}
+.sv .ic svg{width:24px;height:24px;stroke:var(--or)}
+.sv p{color:var(--mut);font-size:15px;flex:1}
+.sv a{color:var(--or);font-weight:600;text-decoration:none;font-size:15px}.sv a:hover{text-decoration:underline}
+/* vehicles */
+.veh{background:linear-gradient(180deg,var(--bg),#15120f)}
+.vh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
+.cars{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:36px;padding-bottom:10px;scrollbar-width:thin}
+.car{flex:0 0 min(380px,84vw);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.car figure{margin:0;aspect-ratio:4/3;overflow:hidden}.car img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.car:hover img{transform:scale(1.06)}
+.car>div{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px}
+.car small{color:var(--mut)}
+.arrows{display:flex;gap:10px}.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff0d;color:var(--ink);font-size:20px;cursor:pointer}.arrows button:hover{border-color:var(--or);color:var(--or)}
+.perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.perks div{border-left:2px solid var(--cu);padding:4px 0 4px 16px}.perks b{display:block;font:600 20px "Barlow Condensed"}.perks small{color:var(--mut);font-size:15px}
+@media(max-width:860px){.perks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:0;margin-top:48px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card)}
+.ci{padding:30px;display:grid;gap:22px}
+.ci label{display:grid;gap:8px;font-weight:500}
+.ci .row{display:flex;justify-content:space-between;gap:10px}.ci output{color:var(--cu2);font-weight:600;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--or);height:28px}
+.co{background:radial-gradient(circle at 80% 10%,#f26b1d40,transparent 60%),linear-gradient(160deg,#2a1a10,#16110d);padding:30px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.co .big{font:700 clamp(40px,6vw,64px)/1 "Barlow Condensed";color:#fff;white-space:nowrap}
+.co small{color:#d6c3b4}.co .btn{margin-top:16px;align-self:flex-start}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+@media(max-width:760px){.calc{grid-template-columns:1fr}}
+/* split sections */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center}
+.list{display:grid;gap:14px;margin-top:28px}
+.list div{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);transition:border-color .3s}
+.list div:hover{border-color:#b8733f88}
+.list svg{flex:none;width:22px;height:22px;stroke:var(--or);margin-top:2px}
+.list b{display:block}.list small{color:var(--mut);font-size:15px}
+.panel{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
+.panel svg{width:100%;height:100%}
+.bars{position:absolute;left:18%;right:18%;bottom:24%;height:34%;display:flex;align-items:flex-end;gap:7%}
+.bars i{flex:1;background:linear-gradient(0deg,var(--cu),var(--or));border-radius:6px 6px 0 0;height:0;transition:height 1.2s cubic-bezier(.2,.8,.2,1)}
+.on .bars i{height:var(--h)}
+@media(max-width:860px){.split{grid-template-columns:1fr}.split .panel{order:-1;max-width:380px}}
+.sec{background:#0b0c0e;position:relative;overflow:hidden}
+.cam{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#050607;aspect-ratio:4/3}
+.cam img{width:100%;height:100%;object-fit:cover;filter:grayscale(.4) contrast(1.1) brightness(.85)}
+.cam .scan{position:absolute;inset:0;background:linear-gradient(180deg,transparent,#f26b1d22 50%,transparent);height:30%;animation:sc 4s linear infinite}
+@keyframes sc{from{transform:translateY(-100%)}to{transform:translateY(340%)}}
+.cam .rec{position:absolute;top:14px;left:16px;font:600 14px Barlow;display:flex;gap:8px;align-items:center;background:#000a;padding:4px 10px;border-radius:6px}
+.cam .rec::before{content:"";width:9px;height:9px;border-radius:50%;background:#ff3b30;animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.2}}
+.cam .ts{position:absolute;bottom:14px;right:16px;font:500 14px Barlow;background:#000a;padding:4px 10px;border-radius:6px}
+.cam .corner{position:absolute;width:26px;height:26px;border:2px solid var(--or)}
+.c1{top:12px;right:12px;border-left:0;border-bottom:0}.c2{bottom:12px;left:12px;border-right:0;border-top:0}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px;counter-reset:s}
+.st{padding:24px;border-radius:16px;background:var(--card);border:1px solid var(--line);position:relative}
+.st::before{counter-increment:s;content:counter(s);font:700 40px/1 "Barlow Condensed";color:var(--or);display:block;margin-bottom:12px}
+.st p{color:var(--mut);font-size:15px;margin-top:6px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.steps{grid-template-columns:1fr}}
+/* about */
+.about .ph{border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10}
+.about .ph img{width:100%;height:100%;object-fit:cover}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.facts span{padding:8px 14px;border-radius:99px;background:#b8733f22;color:var(--cu2);font-size:14px;font-weight:500}
+/* contact */
+.ct{background:linear-gradient(180deg,#15120f,var(--bg))}
+.cbox{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;margin-top:40px}
+.info{display:grid;gap:14px;align-content:start}
+.info a,.info div{display:flex;gap:14px;align-items:center;padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none}
+.info a:hover{border-color:var(--or)}
+.info svg{flex:none;width:24px;height:24px;stroke:var(--or)}
+.info small{display:block;color:var(--mut);font-size:14px}
+form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:16px}
+form label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:#0e0f11;border:1px solid #33363d;border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--or);outline:none}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:860px){.cbox{grid-template-columns:1fr}}@media(max-width:520px){.two{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:40px max(5vw,16px) 90px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer img{width:56px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--ok);display:grid;place-items:center;box-shadow:0 10px 30px -6px #25d36699;animation:pu 2.4s infinite}
+.fab svg{width:32px;height:32px;fill:#fff}
+@keyframes pu{0%{box-shadow:0 0 0 0 #25d36688}70%{box-shadow:0 0 0 16px #25d36600}100%{box-shadow:0 0 0 0 #25d36600}}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+
+/* interactive v2 */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--cu),var(--or));z-index:70}
+#glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,#f26b1d1c,transparent 65%);transform:translate(-50%,-50%);left:-500px;top:-500px;transition:opacity .3s}
+#net{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+.hero .ph{will-change:transform}
+.sv{transform-style:preserve-3d;--mx:50%;--my:50%}
+.sv::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(300px circle at var(--mx) var(--my),#f26b1d26,transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.sv:hover::after{opacity:1}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.stat{text-align:center;padding:26px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.stat b{display:block;font:700 clamp(40px,5vw,58px)/1 "Barlow Condensed";background:linear-gradient(180deg,#fff,var(--cu2));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.stat small{color:var(--mut);font-size:15px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mq{overflow:hidden;border-block:1px solid var(--line);background:var(--or);color:#1a0d05;padding:14px 0}
+.mq div{display:flex;gap:44px;width:max-content;animation:mq 30s linear infinite;font:700 22px "Barlow Condensed";white-space:nowrap}
+.mq span::after{content:"⬢";margin-left:44px;opacity:.5}
+.mq:hover div{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.wiz{background:radial-gradient(circle at 15% 20%,#f26b1d22,transparent 50%),var(--bg2);border-block:1px solid var(--line)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:30px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:18px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 17px Barlow;cursor:pointer;text-align:left;transition:transform .25s,border-color .25s,background .25s;min-height:110px}
+.opt svg{width:26px;height:26px;stroke:var(--or)}
+.opt:hover{transform:translateY(-4px);border-color:var(--cu)}
+.opt[aria-pressed=true]{background:linear-gradient(135deg,#f26b1d,#c4500d);border-color:transparent;color:#fff}.opt[aria-pressed=true] svg{stroke:#fff}
+.ans{margin-top:22px;padding:26px;border-radius:18px;border:1px solid #b8733f66;background:#0e0f11cc;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;min-height:120px}
+.ans.pop{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(10px)}}
+.ans h3{color:var(--or)}.ans p{color:#d6d1ca;margin-top:6px}
+@media(max-width:640px){.ans{grid-template-columns:1fr}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.tabs button{min-height:42px;padding:0 18px;border-radius:99px;border:1px solid #ffffff2a;background:transparent;color:var(--ink);font:600 15px Barlow;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.car{transition:opacity .35s,transform .35s}.car.hid{display:none}
+.car .tag{position:absolute;top:12px;left:12px;background:var(--or);color:#fff;font:700 13px Barlow;padding:4px 10px;border-radius:6px}
+.car figure{position:relative}
+.toast{position:fixed;right:90px;bottom:26px;z-index:61;max-width:270px;background:#fff;color:#111;border-radius:14px 14px 4px 14px;padding:14px 38px 14px 16px;box-shadow:0 18px 40px -10px #000c;font-size:15px;opacity:0;transform:translateY(16px) scale(.95);pointer-events:none;transition:.4s cubic-bezier(.2,1.3,.4,1)}
+.toast.on{opacity:1;transform:none;pointer-events:auto}
+.toast b{display:block}.toast a{color:#128c4a;font-weight:700}
+.toast button{position:absolute;top:6px;right:6px;width:30px;height:30px;border:0;background:none;font-size:18px;cursor:pointer;color:#666}
+.mag{transition:transform .2s}
+.price{font:700 26px/1.1 "Barlow Condensed";color:var(--cu2);white-space:nowrap}
+.cbtn{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.cbtn .btn{min-height:44px;padding:0 14px;font-size:15px}
+.qv{cursor:pointer}figure .qv{position:absolute;left:50%;bottom:14px;translate:-50% 10px;opacity:0;transition:.3s;background:#0e0f11d9;color:#fff;border:1px solid #ffffff40;border-radius:99px;padding:8px 16px;font:600 14px Barlow}
+.car:hover figure .qv,figure .qv:focus-visible{opacity:1;translate:-50% 0}
+.sort{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mut)}.sort select{width:auto;min-height:42px;padding:6px 12px}
+.mod{position:fixed;inset:0;z-index:80;background:#000b;backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
+.mod[hidden]{display:none}
+.mbox{position:relative;width:min(900px,100%);max-height:92vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);animation:pop .45s cubic-bezier(.2,1.3,.4,1)}
+.mbox>img{width:100%;height:100%;object-fit:cover;min-height:300px}
+.mc{padding:28px;display:flex;flex-direction:column;gap:8px}#mp{white-space:normal}.mc ul{margin:8px 0 0;padding-left:18px;color:#d6d1ca}
+.mx{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#0e0f11cc;color:#fff;font-size:24px;cursor:pointer}
+@media(max-width:700px){.mbox{grid-template-columns:1fr}.mbox>img{min-height:0;aspect-ratio:4/3}}
+
+@media(prefers-reduced-motion:reduce){#net,#glow{display:none}.mq div{animation:none}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.on .bars i,.bars i{height:var(--h)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+</defs></svg>
+
+<div id="prog"></div><div id="glow"></div>
+<nav id="nav"><div class="nv">
+  <a class="brand" href="#inicio"><img src="img/logo-mark.png" alt="Logo Fynex Investment"><span><b>FYNEX INVESTMENT</b><small>Soluciones a tus necesidades</small></span></a>
+  <div class="links" id="links">
+    <a href="#ayuda">¿Qué necesitas?</a><a href="#servicios">Servicios</a><a href="#vehiculos">Vehículos</a><a href="#contabilidad">Contabilidad</a><a href="#seguridad">Seguridad</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
+  </div>
+  <a class="btn or" href="https://wa.me/18492590999?text=Hola%20Fynex%20Investment%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener"><svg><use href="#wa" fill="#fff"/></svg>WhatsApp</a>
+  <button class="mb" id="mb" aria-label="Abrir menú"><svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></nav>
+
+<header class="hero" id="inicio">
+  <div class="ph" role="img" aria-label="Honda CR-V gris con luces naranjas"></div>
+  <canvas id="net"></canvas>
+  <svg class="hex h1" viewBox="0 0 100 115"><polygon points="50,2 98,29 98,86 50,113 2,86 2,29"/></svg>
+  <svg class="hex h2" viewBox="0 0 100 115"><polygon points="50,2 98,29 98,86 50,113 2,86 2,29"/></svg>
+  <svg class="hex h3" viewBox="0 0 100 115"><polygon points="50,2 98,29 98,86 50,113 2,86 2,29"/></svg>
+  <div class="hc">
+    <div class="kick">Empresa multiservicios · Santo Domingo</div>
+    <h1>Soluciones reales en <span class="rot" id="rot">vehículos</span></h1>
+    <p class="lead">En Fynex Investment te acompañamos a comprar tu próximo vehículo, ordenar las finanzas de tu negocio y proteger lo que más te importa. Todo en un solo lugar, con asesoría personalizada.</p>
+    <div class="cta">
+      <a class="btn or" href="#servicios">Ver servicios</a>
+      <a class="btn wa" href="https://wa.me/18492590999?text=Hola%20Fynex%2C%20quiero%20una%20asesor%C3%ADa" target="_blank" rel="noopener"><svg><use href="#wa" fill="#06210f"/></svg>Escríbenos al 849-259-0999</a>
+    </div>
+    <div class="chips"><span>Compra y venta de vehículos</span><span>Financiamiento</span><span>Contabilidad</span><span>Cámaras y accesos</span></div>
+  </div>
+</header>
+
+<section class="pil"><div class="wrap">
+  <div><div><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></i><span><b>Controlamos</b><small>para entender tu situación</small></span></div></div>
+  <div><div><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></i><span><b>Optimizamos</b><small>para ser eficientes</small></span></div></div>
+  <div><div><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 20V14M10 20V9M16 20V12M22 4l-7 7-4-4-7 7"/></svg></i><span><b>Rentabilizamos</b><small>para crecer juntos</small></span></div></div>
+</div></section>
+
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="band" style="padding-block:48px"><div class="wrap stats">
+  <div class="stat rv"><b data-n="6">0</b><small>servicios en un solo lugar</small></div>
+  <div class="stat rv"><b data-n="3900" data-p="+">0</b><small>seguidores en Instagram</small></div>
+  <div class="stat rv"><b data-n="24" data-p="/7">0</b><small>monitoreo de seguridad</small></div>
+  <div class="stat rv"><b data-n="1">0</b><small>llamada para resolverlo todo</small></div>
+</div></section>
+
+<section class="band wiz" id="ayuda"><div class="wrap">
+  <div class="kick">Asistente Fynex</div>
+  <h2 class="rv">¿Qué necesitas hoy?</h2>
+  <p class="lead rv">Toca una opción y te decimos cómo te ayudamos en segundos.</p>
+  <div class="opts" id="opts"></div>
+  <div class="ans" id="ans" aria-live="polite"><div><h3>Elige una opción arriba</h3><p>Tu respuesta aparecerá aquí con un botón directo a WhatsApp.</p></div></div>
+</div></section>
+
+<section class="band" id="servicios"><div class="wrap">
+  <div class="kick">Lo que hacemos</div>
+  <h2 class="rv">Un solo aliado para tu auto, tu negocio y tu hogar</h2>
+  <p class="lead rv">Elige el servicio y te respondemos por WhatsApp con la información que necesitas.</p>
+  <div class="grid" id="sgrid"></div>
+</div></section>
+
+<section class="band veh" id="vehiculos"><div class="wrap">
+  <div class="vh">
+    <div><div class="kick">Vehículos</div><h2 class="rv">Tu próximo vehículo, tu próxima oportunidad</h2>
+    <p class="lead rv">Te ayudamos a encontrar el vehículo ideal, con opciones de financiamiento flexibles y documentos listos para traspaso.</p></div>
+    <div class="arrows"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Siguiente">›</button></div>
+  </div>
+  <div class="tabs" id="tabs"><button aria-pressed="true" data-f="all">Todos</button><button aria-pressed="false" data-f="yipeta">Yipetas</button><button aria-pressed="false" data-f="sedan">Sedanes</button><button aria-pressed="false" data-f="lujo">Lujo</button><button aria-pressed="false" data-f="camioneta">Camionetas</button><label class="sort">Ordenar <select id="sort"><option value="0">Destacados</option><option value="1">Menor precio</option><option value="2">Mayor precio</option></select></label></div>
+  <div class="cars" id="cars" tabindex="0"></div>
+  <p class="note">Precios de referencia según nuestras publicaciones y el mercado dominicano (SuperCarros, diciembre 2026), sujetos a disponibilidad y a cambio sin aviso. Tasa usada: US$1 = RD$61.70. Confirma por WhatsApp.</p>
+  <div class="perks">
+    <div><b>Amplia selección</b><small>Sedanes, yipetas y camionetas</small></div>
+    <div><b>Financiamiento a tu medida</b><small>Cuotas según tu realidad</small></div>
+    <div><b>Asesoría personalizada</b><small>Te guiamos de principio a fin</small></div>
+    <div><b>Proceso fácil y seguro</b><small>Traspaso y papeles en regla</small></div>
+  </div>
+
+  <div class="calc rv" id="calc">
+    <div class="ci">
+      <h3>Calcula tu cuota estimada</h3>
+      <label><span class="row">Precio del vehículo <output id="oP"></output></span><input type="range" id="p" min="300000" max="3500000" step="10000" value="1200000"></label>
+      <label><span class="row">Inicial <output id="oI"></output></span><input type="range" id="i" min="10" max="60" step="5" value="30"></label>
+      <label><span class="row">Plazo <output id="oN"></output></span><input type="range" id="n" min="12" max="60" step="6" value="48"></label>
+      <label><span class="row">Tasa anual de referencia <output id="oR"></output></span><input type="range" id="r" min="10" max="30" step="0.5" value="18"></label>
+    </div>
+    <div class="co">
+      <small>Cuota mensual estimada</small>
+      <div class="big" id="cuota">RD$0</div>
+      <small id="det"></small>
+      <a class="btn wa" id="calcWa" href="#" target="_blank" rel="noopener"><svg><use href="#wa" fill="#06210f"/></svg>Solicitar financiamiento</a>
+      <p class="note" style="color:#c9b6a6">Cálculo referencial. La tasa y la aprobación final dependen de la evaluación.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="contabilidad"><div class="wrap split">
+  <div>
+    <div class="kick">Servicios contables</div>
+    <h2 class="rv">Tu empresa en orden, tu crecimiento en control</h2>
+    <p class="lead rv">Detrás de cada gran empresa hay una base contable sólida. Números claros para decisiones inteligentes.</p>
+    <div class="list" id="clist"></div>
+  </div>
+  <div class="panel rv" id="panel">
+    <svg viewBox="0 0 400 460" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0a272"/><stop offset="1" stop-color="#7a4422"/></linearGradient></defs>
+      <polygon points="200,10 390,120 390,340 200,450 10,340 10,120" fill="#1b1d21" stroke="url(#g)" stroke-width="5"/>
+      <polygon points="200,46 358,138 358,322 200,414 42,322 42,138" fill="none" stroke="#ffffff14" stroke-width="2"/>
+      <text x="200" y="118" fill="#a9a6a1" font-family="Barlow" font-size="17" text-anchor="middle">Informe gerencial</text>
+      <text x="200" y="160" fill="#f3f1ee" font-family="Barlow Condensed" font-weight="700" font-size="38" text-anchor="middle">Números claros</text>
+      <line x1="80" y1="352" x2="320" y2="352" stroke="#ffffff30" stroke-width="2"/>
+    </svg>
+    <div class="bars"><i style="--h:35%"></i><i style="--h:52%"></i><i style="--h:46%"></i><i style="--h:70%"></i><i style="--h:92%"></i></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="seguridad"><div class="wrap split">
+  <div class="cam rv">
+    <img src="img/oficina.jpg" alt="Fachada de la oficina de Fynex Investment">
+    <div class="scan"></div><span class="rec">EN VIVO · CAM 01</span><span class="ts" id="clock"></span><span class="corner c1"></span><span class="corner c2"></span>
+  </div>
+  <div>
+    <div class="kick">Seguridad inteligente</div>
+    <h2 class="rv">Protegemos lo que más te importa</h2>
+    <p class="lead rv">Soluciones inteligentes para un entorno seguro en tu casa, negocio o empresa. Instalación profesional y tecnología confiable.</p>
+    <div class="list">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 7h13l4 3v4l-4 3H3z"/><circle cx="9" cy="12" r="2"/></svg><span><b>Cámaras de seguridad</b><small>Visualiza en tu celular desde cualquier lugar</small></span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Control de acceso</b><small>Cerraduras, huella y tarjetas</small></span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Monitoreo 24/7</b><small>Tranquilidad total, día y noche</small></span></div>
+    </div>
+    <div class="cta"><a class="btn gh" href="https://www.instagram.com/fynex_technology" target="_blank" rel="noopener">Ver Fynex Technology</a></div>
+  </div>
+</div></section>
+
+<section class="band" id="proceso"><div class="wrap">
+  <div class="kick">Cómo trabajamos</div>
+  <h2 class="rv">Simple, rápido y transparente</h2>
+  <div class="steps">
+    <div class="st rv"><h3>Nos escribes</h3><p>Por WhatsApp o visitándonos en Av. Las Palmas #39.</p></div>
+    <div class="st rv"><h3>Evaluamos</h3><p>Entendemos tu necesidad y tu presupuesto.</p></div>
+    <div class="st rv"><h3>Te proponemos</h3><p>Opciones claras, con costos y tiempos definidos.</p></div>
+    <div class="st rv"><h3>Lo hacemos realidad</h3><p>Entregamos y te acompañamos después.</p></div>
+  </div>
+</div></section>
+
+<section class="band about" id="nosotros" style="background:var(--bg2)"><div class="wrap split">
+  <div>
+    <div class="kick">Nosotros</div>
+    <h2 class="rv">Fynex Investment, soluciones a tus necesidades</h2>
+    <p class="lead rv">Somos una empresa dominicana multiservicios. Nos llena de satisfacción acompañar a nuestros clientes en el logro de sus objetivos y hacer realidad sus proyectos, desde la compra de su vehículo hasta la organización contable de su negocio.</p>
+    <div class="facts"><span>RNC 133-56048-8</span><span>Av. Las Palmas #39, Santo Domingo</span><span>@fynex_investment</span></div>
+  </div>
+  <div class="ph rv"><img src="img/oficina-letrero.jpg" alt="Letrero de Fynex Investment en la fachada"></div>
+</div></section>
+
+<section class="band ct" id="contacto"><div class="wrap">
+  <div class="kick">Contacto</div>
+  <h2 class="rv">Hablemos de tu próximo paso</h2>
+  <div class="cbox">
+    <div class="info">
+      <a href="https://wa.me/18492590999" target="_blank" rel="noopener"><svg><use href="#wa" fill="#f26b1d" stroke="none"/></svg><span><b>WhatsApp</b><small>849-259-0999</small></span></a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Av.+Las+Palmas+39+Santo+Domingo+Republica+Dominicana" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Visítanos</b><small>Av. Las Palmas #39, Santo Domingo 11003 · Cómo llegar</small></span></a>
+      <a href="https://www.instagram.com/fynex_investment" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#f26b1d"/></svg><span><b>Instagram</b><small>@fynex_investment</small></span></a>
+    </div>
+    <form id="form">
+      <div class="two">
+        <label>Nombre<input id="fn" required autocomplete="name" placeholder="Tu nombre"></label>
+        <label>Servicio<select id="fs"></select></label>
+      </div>
+      <label>Mensaje<textarea id="fm" rows="4" placeholder="Cuéntanos qué necesitas"></textarea></label>
+      <button class="btn wa" type="submit"><svg><use href="#wa" fill="#06210f"/></svg>Enviar por WhatsApp</button>
+      <p class="note" id="fnote">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+    </form>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div style="display:flex;gap:14px;align-items:center"><img src="img/logo-mark.png" alt=""><span><b style="color:var(--ink)">FYNEX INVESTMENT</b><br>Soluciones a tus necesidades · RNC 133-56048-8</span></div>
+  <span>© <span id="yr"></span> Fynex Investment. Santo Domingo, República Dominicana.</span>
+</div></footer>
+
+<div class="toast" id="toast" role="status"><button id="tx" aria-label="Cerrar">×</button><b>¿Te ayudamos? 👋</b>Escríbenos y te respondemos rápido. <a href="https://wa.me/18492590999?text=Hola%20Fynex%2C%20necesito%20ayuda" target="_blank" rel="noopener">Abrir WhatsApp</a></div>
+<div class="mod" id="mod" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt"><button class="mx" id="mx" aria-label="Cerrar">×</button><img id="mi" alt=""><div class="mc"><h3 id="mt"></h3><div class="price" id="mp"></div><small id="ms"></small><ul id="ml"></ul><div class="cta" style="margin-top:14px"><a class="btn wa" id="mw" target="_blank" rel="noopener"><svg><use href="#wa" fill="#06210f"/></svg>Preguntar disponibilidad</a><button class="btn or" id="mcalc">Calcular mi cuota</button></div><p class="note">Precio de referencia, sujeto a disponibilidad.</p></div></div></div>
+<a class="fab" href="https://wa.me/18492590999?text=Hola%20Fynex%20Investment" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<script>
+{
+const WA='https://wa.me/18492590999?text=';
+const ic={
+car:'<path d="M5 16h14M3 16v-4l2-5h14l2 5v4h-2M7 16a2 2 0 1 0 4 0M13 16a2 2 0 1 0 4 0"/>',
+doc:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',
+money:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',
+calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',
+build:'<path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6"/>',
+cam:'<path d="M3 7h13l4 3v4l-4 3H3z"/><circle cx="9" cy="12" r="2"/>',
+tool:'<path d="M14 7a4 4 0 0 0 5 5l-8 8-3-3 8-8a4 4 0 0 0-2-2z"/>',
+bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+drop:'<path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/>'};
+const S=[
+['car','Compra y venta de vehículos','Sedanes, yipetas y camionetas revisadas, con prueba mecánica y documentos listos.'],
+['doc','Traspaso de vehículos','Gestionamos el traspaso y la documentación para que no pierdas tiempo.'],
+['money','Préstamos y financiamiento','Préstamos personales y financiamiento vehicular con cuotas a tu medida.'],
+['calc','Asesoría contable','Contabilidad general, asesoría fiscal y tributaria, declaraciones e informes.'],
+['build','Formaliza tu empresa','Te acompañamos a registrar y organizar tu negocio desde el primer día.'],
+['cam','Cámaras y control de acceso','Instalación de cámaras, accesos y monitoreo para casa y negocio.']];
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg>`;
+const enc=s=>encodeURIComponent(s);
+document.getElementById('sgrid').innerHTML=S.map(s=>`<article class="sv rv"><div class="ic">${svg(s[0])}</div><h3>${s[1]}</h3><p>${s[2]}</p><a href="${WA+enc('Hola Fynex, quiero información sobre: '+s[1])}" target="_blank" rel="noopener">Pedir información →</a></article>`).join('');
+document.getElementById('fs').innerHTML=S.map(s=>`<option>${s[1]}</option>`).join('')+'<option>Otro</option>';
+const RATE=61.7;
+const C=[
+{img:'img/crv-2024.jpg',n:'Honda CR-V EX-L 2024',t:'yipeta',tag:'Destacado',usd:45000,src:'pub',d:['AWD','Versión EX-L full','Pocas millas']},
+{img:'img/crv-2020.jpg',n:'Honda CR-V EX-L 2020',t:'yipeta',tag:'',rd:1590000,src:'pub',d:['59,000 millas','Versión EX-L','Interior premium']},
+{img:'img/tahoe-2017.jpg',n:'Chevrolet Tahoe LT 2017',t:'yipeta',tag:'Familiar',rd:1200000,src:'pub',d:['4x2','108,000 km','De la casa']},
+{img:'img/jeep-2014.jpg',n:'Jeep Grand Cherokee Overland 2014',t:'yipeta',tag:'',usd:18000,range:'US$16,500 – US$20,000',src:'mkt',d:['Panorámica','Compuerta eléctrica','Aros 17 off road']},
+{img:'img/sonata-2020.jpg',n:'Hyundai Sonata New Rise 2020',t:'sedan',tag:'Inicial RD$100,000',rd:830000,range:'RD$780,000 – RD$895,000',src:'mkt',d:['Económico','Ideal para financiar','Mantenimiento al día']},
+{img:'img/civic-2020.jpg',n:'Honda Civic 2020',t:'sedan',tag:'',rd:1100000,range:'RD$985,000 – RD$1,225,000',src:'mkt',d:['Aros negros','Rojo deportivo','Muy buen rendimiento']},
+{img:'img/civic-2022.jpg',n:'Honda Civic Sport Hatchback 2022',t:'sedan',tag:'Nuevo modelo',usd:24900,range:'US$22,500 – US$27,900',src:'mkt',d:['Hatchback','Kit deportivo','Luces LED']},
+{img:'img/lexus-lx570.jpg',n:'Lexus LX 570 2010',t:'lujo',tag:'',usd:22500,range:'US$21,900 – US$23,000',src:'mkt',d:['V8 5.7L','3 filas','4x4']},
+{img:'img/cayenne-gts.jpg',n:'Porsche Cayenne GTS 2016',t:'lujo',tag:'Único dueño',usd:38000,range:'US$34,900 – US$60,000',src:'mkt',d:['76 mil millas','Suspensión de aire','Sunroof, aros 21']},
+{img:'img/gle63.jpg',n:'Mercedes-AMG GLE 63 S Coupé 2021',t:'lujo',tag:'Exclusivo',usd:137900,src:'pub',d:['AMG 63 S','Coupé','Full equipo']},
+{img:'img/colorado.jpg',n:'Chevrolet Colorado',t:'camioneta',tag:'',src:'ask',d:['Doble cabina','Ideal para trabajo','Consulta año y precio']}];
+const rdOf=c=>c.rd||(c.usd?c.usd*RATE:0);
+const money=c=>c.usd?'US$'+c.usd.toLocaleString('en-US'):c.rd?'RD$'+c.rd.toLocaleString('en-US'):'Consultar';
+const srcTxt={pub:'Precio publicado',mkt:'Referencia de mercado',ask:'Precio a consultar'};
+const renderCars=()=>{const so=+document.getElementById('sort').value;const arr=C.map((c,i)=>({c,i}));
+ if(so)arr.sort((a,b)=>{const x=rdOf(a.c)||9e12,y=rdOf(b.c)||9e12;return so===1?x-y:y-x});
+ document.getElementById('cars').innerHTML=arr.map(({c,i})=>`<article class="car" data-t="${c.t}" data-i="${i}"><figure><img src="${c.img}" alt="${c.n}" loading="lazy">${c.tag?`<span class="tag">${c.tag}</span>`:''}<button class="qv" data-i="${i}">Ver detalles</button></figure><div><h3>${c.n}</h3><span class="price">${c.src==='mkt'?'Desde aprox. ':''}${money(c)}</span><small>${srcTxt[c.src]}${c.range?' · '+c.range:''}</small><div class="cbtn"><button class="btn gh qv" data-i="${i}">Detalles</button><a class="btn wa" href="${WA+enc('Hola Fynex, me interesa el '+c.n+'. ¿Está disponible?')}" target="_blank" rel="noopener"><svg><use href="#wa" fill="#06210f"/></svg>Lo quiero</a></div></div></article>`).join('');
+ const f=document.querySelector('#tabs button[aria-pressed=true]')?.dataset.f||'all';document.querySelectorAll('.car').forEach(el=>el.classList.toggle('hid',f!=='all'&&el.dataset.t!==f));};
+renderCars();
+const cars=document.getElementById('cars');
+const step=d=>cars.scrollBy({left:d*(cars.firstElementChild.offsetWidth+18),behavior:'smooth'});
+document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
+cars.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+const L=[['Contabilidad general','Información financiera clara y confiable'],['Asesoría fiscal y tributaria','Cumplimiento fiscal optimizado y menos riesgo'],['Declaraciones y cumplimiento','Al día, para que te enfoques en crecer'],['Planificación financiera','Estrategias para impulsar tu rentabilidad'],['Informes gerenciales','Datos clave para decidir con confianza']];
+const chk='<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg>';
+document.getElementById('clist').innerHTML=L.map(l=>`<div class="rv">${chk}<span><b>${l[0]}</b><small>${l[1]}</small></span></div>`).join('');
+/* calculator */
+const $=id=>document.getElementById(id);
+const fmt=n=>'RD$'+Math.round(n).toLocaleString('es-DO');
+function calc(){const P=+$('p').value,I=+$('i').value,N=+$('n').value,R=+$('r').value;
+ const fin=P*(1-I/100),m=R/1200,q=m?fin*m/(1-Math.pow(1+m,-N)):fin/N;
+ $('oP').textContent=fmt(P);$('oI').textContent=I+'% · '+fmt(P*I/100);$('oN').textContent=N+' meses';$('oR').textContent=R+'%';
+ $('cuota').textContent=fmt(q);$('det').textContent='Monto a financiar '+fmt(fin)+' en '+N+' meses';
+ $('calcWa').href=WA+enc(`Hola Fynex, quiero financiar un vehículo de ${fmt(P)} con ${I}% de inicial a ${N} meses (cuota estimada ${fmt(q)}).`);}
+['p','i','n','r'].forEach(k=>$(k).addEventListener('input',calc));calc();
+/* rotating word */
+const W=['vehículos','financiamiento','contabilidad','seguridad','traspasos'];let w=0;const rot=$('rot');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{rot.className='rot out';setTimeout(()=>{w=(w+1)%W.length;rot.textContent=W[w];rot.className='rot in'},350)},2600);
+/* nav */
+const nav=$('nav');const onS=()=>nav.classList.toggle('s',scrollY>30);addEventListener('scroll',onS,{passive:true});onS();
+$('mb').onclick=()=>$('links').classList.toggle('o');
+document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>$('links').classList.remove('o'));
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv,#panel').forEach(el=>io.observe(el));
+/* clock */
+const tick=()=>{const d=new Date();$('clock').textContent=d.toLocaleDateString('es-DO')+' '+d.toLocaleTimeString('es-DO')};tick();setInterval(tick,1000);
+$('yr').textContent=new Date().getFullYear();
+/* ===== interactive v2 ===== */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches, FINE=matchMedia('(pointer:fine)').matches;
+/* marquee */
+const mqT=['Compra y venta de vehículos','Financiamiento','Traspasos','Asesoría contable','Formaliza tu empresa','Cámaras de seguridad','Control de acceso'];
+$('mq').innerHTML=[...mqT,...mqT].map(t=>`<span>${t}</span>`).join('');
+/* progress + parallax */
+const ph=document.querySelector('.hero .ph');
+addEventListener('scroll',()=>{const h=document.documentElement;$('prog').style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%';
+ if(!RM&&scrollY<900)ph.style.translate=`0 ${scrollY*.25}px`},{passive:true});
+/* cursor glow + hero hex parallax */
+if(FINE&&!RM){const g=$('glow');const hx=[...document.querySelectorAll('.hex')];
+ addEventListener('pointermove',e=>{g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';
+  const dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;hx.forEach((h,k)=>h.style.translate=`${dx*(k+1)*-30}px ${dy*(k+1)*-30}px`)},{passive:true});}
+else $('glow').style.display='none';
+/* particle network */
+{const cv=$('net'),x=cv.getContext('2d');let P=[],W=0,H=0,mx=-999,my=-999,run=true;
+ const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
+  const n=Math.round(Math.min(70,W*H/16000));P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))};
+ const ro2=new ResizeObserver(size);ro2.observe(cv);
+ cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+ cv.parentElement.addEventListener('pointerleave',()=>{mx=my=-999});
+ new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run)loop()}).observe(cv);
+ function loop(){if(!run||RM)return;x.clearRect(0,0,W,H);
+  for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+   const dm=Math.hypot(p.x-mx,p.y-my);if(dm<140){p.x+=(p.x-mx)/dm*1.2;p.y+=(p.y-my)/dm*1.2}
+   x.fillStyle='#e0a272';x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fill()}
+  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);if(d<120){x.strokeStyle=`rgba(242,107,29,${.35*(1-d/120)})`;x.lineWidth=1;x.beginPath();x.moveTo(P[i].x,P[i].y);x.lineTo(P[j].x,P[j].y);x.stroke()}}
+  requestAnimationFrame(loop)}}
+/* 3D tilt + spotlight on cards */
+if(FINE&&!RM)document.querySelectorAll('.sv,.car,.stat').forEach(c=>{
+ c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+  c.style.setProperty('--mx',px*100+'%');c.style.setProperty('--my',py*100+'%');c.style.transform=`perspective(800px) rotateX(${(py-.5)*-8}deg) rotateY(${(px-.5)*10}deg) translateY(-6px)`});
+ c.addEventListener('pointerleave',()=>c.style.transform='')});
+/* magnetic buttons */
+if(FINE&&!RM)document.querySelectorAll('.btn').forEach(b=>{b.classList.add('mag');
+ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
+ b.addEventListener('pointerleave',()=>b.style.transform='')});
+/* counters */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,N=+el.dataset.n,suf=el.dataset.p||'',t0=performance.now(),D=RM?0:1600;
+ const f=t=>{const k=D?Math.min(1,(t-t0)/D):1,v=Math.round(N*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString('es-DO')+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.5});
+document.querySelectorAll('[data-n]').forEach(el=>cio.observe(el));
+/* wizard */
+const Q=[['car','Quiero comprar un vehículo','Te mostramos opciones revisadas y con documentos listos. Si necesitas financiamiento, lo armamos a tu medida.','#vehiculos','Ver vehículos'],
+['money','Necesito un préstamo','Préstamos personales con cuotas según tu realidad. Calcula tu cuota y escríbenos para evaluarte.','#calc','Calcular cuota'],
+['doc','Traspasar un vehículo','Nos encargamos del traspaso y los papeles para que no pierdas tiempo en filas.','',''],
+['calc','Ordenar mi contabilidad','Contabilidad, impuestos y declaraciones al día, con informes claros para decidir.','#contabilidad','Ver servicios contables'],
+['cam','Proteger mi casa o negocio','Instalamos cámaras y control de acceso que puedes ver desde tu celular, con monitoreo 24/7.','#seguridad','Ver seguridad']];
+$('opts').innerHTML=Q.map((q,i)=>`<button class="opt" aria-pressed="false" data-i="${i}">${svg(q[0])}${q[1]}</button>`).join('');
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const q=Q[+b.dataset.i];
+ document.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o===b));
+ const a=$('ans');a.classList.remove('pop');void a.offsetWidth;a.classList.add('pop');
+ a.innerHTML=`<div><h3>${q[1]}</h3><p>${q[2]}</p></div><div class="cta" style="margin:0">${q[3]?`<a class="btn gh" href="${q[3]}">${q[4]}</a>`:''}<a class="btn wa" href="${WA+enc('Hola Fynex, '+q[1].toLowerCase()+'. ¿Me pueden ayudar?')}" target="_blank" rel="noopener"><svg><use href="#wa" fill="#06210f"/></svg>Hablar ahora</a></div>`;});
+/* vehicle filters */
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;
+ $('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ cars.querySelectorAll('.car').forEach(c=>c.classList.toggle('hid',f!=='all'&&c.dataset.t!==f));cars.scrollTo({left:0,behavior:'smooth'})});
+/* animated calculator number */
+{let cur=0,raf;const big=$('cuota');const orig=calc;
+ const animTo=v=>{cancelAnimationFrame(raf);const s0=cur,t0=performance.now();const f=t=>{const k=RM?1:Math.min(1,(t-t0)/450);cur=s0+(v-s0)*(1-Math.pow(1-k,3));big.textContent=fmt(cur);if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+ const upd=()=>{const P=+$('p').value,I=+$('i').value,N=+$('n').value,R=+$('r').value,fin=P*(1-I/100),m=R/1200;animTo(m?fin*m/(1-Math.pow(1+m,-N)):fin/N)};
+ ['p','i','n','r'].forEach(k=>$(k).addEventListener('input',upd));
+ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){cur=0;upd();o.disconnect()}}).observe(big);}
+
+/* sort + quick view */
+$('sort').addEventListener('change',()=>{renderCars();cars.scrollTo({left:0,behavior:'smooth'})});
+let curCar=null;const mod=$('mod');
+const openM=i=>{const c=C[i];curCar=c;$('mi').src=c.img;$('mi').alt=c.n;$('mt').textContent=c.n;$('mp').textContent=(c.src==='mkt'?'Desde aprox. ':'')+money(c)+(c.usd?' · ≈ RD$'+Math.round(c.usd*RATE).toLocaleString('en-US'):'');
+ $('ms').textContent=srcTxt[c.src]+(c.range?' · rango del mercado '+c.range:'');$('ml').innerHTML=c.d.map(x=>`<li>${x}</li>`).join('');
+ $('mw').href=WA+enc('Hola Fynex, me interesa el '+c.n+'. ¿Está disponible y cuál es el precio final?');$('mcalc').hidden=!rdOf(c);mod.hidden=false;$('mx').focus()};
+const closeM=()=>{mod.hidden=true};
+cars.addEventListener('click',e=>{const b=e.target.closest('.qv');if(b)openM(+b.dataset.i)});
+$('mx').onclick=closeM;mod.addEventListener('click',e=>{if(e.target===mod)closeM()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!mod.hidden)closeM()});
+$('mcalc').onclick=()=>{const v=Math.max(300000,Math.min(9000000,Math.round(rdOf(curCar)/10000)*10000));const p=$('p');if(v>+p.max)p.max=v;p.value=v;p.dispatchEvent(new Event('input'));closeM();$('calc').scrollIntoView({behavior:'smooth',block:'center'})};
+/* toast */
+let tShown=false;try{tShown=sessionStorage.getItem('fx_toast')==='1'}catch(e){}
+if(!tShown)setTimeout(()=>{$('toast').classList.add('on');try{sessionStorage.setItem('fx_toast','1')}catch(e){}},9000);
+$('tx').onclick=()=>$('toast').classList.remove('on');
+
+/* form */
+$('form').addEventListener('submit',e=>{e.preventDefault();const t=`Hola Fynex Investment, soy ${$('fn').value.trim()}. Me interesa: ${$('fs').value}. ${$('fm').value.trim()}`;const u=WA+enc(t);
+ const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+ $('fnote').textContent='Si WhatsApp no se abrió, escríbenos al 849-259-0999.';});
+}
+</script>
+</body>
+</html>
